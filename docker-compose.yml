@@ -1,0 +1,43 @@
+services:
+  data-ingestor:
+    build: ./data-ingestor
+    #... (rest is the same)
+
+    env_file: .env
+  
+  ai-analyzer:
+    build: ./ai-analyzer
+    #... (rest is the same)
+
+  dashboard-backend:
+    build: ./frontend-dashboard/backend
+    container_name: dashboard-backend-container
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redpanda
+
+  dashboard-frontend:
+    build: ./frontend-dashboard/frontend
+    container_name: dashboard-frontend-container
+    ports:
+      - "3000:5173" # Vite's default port is 5173
+    depends_on:
+      - dashboard-backend
+
+
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:latest
+    container_name: redpanda-broker
+    command:
+      - redpanda
+      - start
+      - --smp 1
+      - --memory 1G
+      - --overprovisioned
+      - --node-id 0
+      - --kafka-addr PLAINTEXT://0.0.0.0:29092,OUTSIDE://0.0.0.0:9092
+      - --advertise-kafka-addr PLAINTEXT://redpanda:29092,OUTSIDE://localhost:9092
+    ports:
+      - "9092:9092"
+      - "29092:29092"

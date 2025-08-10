@@ -1,0 +1,5 @@
+# Ignore the file with our secret credentials
+.env
+
+# Ignore the large folder of frontend dependencies
+/frontend-dashboard/frontend/node_modules

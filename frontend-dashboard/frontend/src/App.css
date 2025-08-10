@@ -1,0 +1,96 @@
+/* --- Global Styles & New Font --- */
+:root {
+  font-family: 'Inter', sans-serif;
+  background-color: #1a1a1a; /* Darker background */
+  color: rgba(255, 255, 255, 0.87);
+}
+body { margin: 0; }
+#root { width: 100%; min-height: 100vh; }
+
+/* --- App Layout & Header --- */
+.App {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 1.5rem;
+}
+header h1 {
+  font-size: 2.5em;
+  color: #fff;
+  font-weight: 700;
+}
+header h2 {
+  font-size: 1.2em;
+  color: #888;
+  font-weight: 500;
+}
+
+/* --- Stats and Chart Section --- */
+.stats-container {
+  margin-bottom: 2rem;
+  height: 250px; /* Give the chart some space */
+}
+
+/* --- Masonry Feed Layout --- */
+.feed {
+  column-count: 3; /* 3 columns on large screens */
+  column-gap: 1rem;
+}
+
+/* --- Modern Card Design --- */
+.message-card {
+  background-color: #242424;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  text-align: left;
+  /* This prevents cards from breaking across columns */
+  break-inside: avoid;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.message-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.source-text {
+  font-size: 1em;
+  line-height: 1.6;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #ccc;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85em;
+  color: #888;
+  border-top: 1px solid #333;
+  padding-top: 0.75rem;
+}
+.sentiment {
+  font-weight: 600;
+}
+a {
+  color: #888;
+  text-decoration: none;
+  font-weight: 500;
+}
+a:hover {
+  color: #646cff;
+}
+
+/* --- Responsive Design for smaller screens --- */
+@media (max-width: 900px) {
+  .feed { column-count: 2; }
+}
+@media (max-width: 600px) {
+  .feed { column-count: 1; }
+}
